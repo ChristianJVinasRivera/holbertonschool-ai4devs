@@ -1,0 +1,21 @@
+graph TD
+  UI[Staff web portal] --> A
+  subgraph Backend[Recobro360 single deployment]
+    A[Authentication and access] --> B[Case management]
+    A --> E[Receipt ledger]
+    A --> H[Regional reporting]
+    B --> C[Evidence review]
+    B --> D[Follow-up scheduling]
+    D --> F[Internal notifications]
+    E --> B
+    E --> G[Audit history]
+    B --> G
+  end
+  B --> DB[(Shared PostgreSQL)]
+  C --> DB
+  D --> DB
+  E --> DB
+  F --> DB
+  G --> DB
+  H --> DB
+  A --> DB
