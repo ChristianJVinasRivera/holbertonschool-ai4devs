@@ -1,0 +1,15 @@
+flowchart TD
+    UI["Staff web client"] -->|HTTPS| LB["Load balancer"]
+    subgraph App["Recobro360 - one deployable application"]
+        API["REST API and role checks"] --> Cases["Case workflow"]
+        API --> Ledger["Receipt ledger"]
+        API --> Reports["Regional reporting"]
+        Ledger -->|Update status| Cases
+        Cases --> Audit["Audit writer"]
+        Ledger --> Audit
+    end
+    LB --> API
+    Cases --> DB[("Shared PostgreSQL")]
+    Ledger --> DB
+    Audit --> DB
+    Reports -->|Read snapshot| DB
