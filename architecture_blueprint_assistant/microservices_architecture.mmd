@@ -1,0 +1,13 @@
+flowchart TD
+    UI["Staff web client"] -->|HTTPS| GW["API gateway"]
+    GW -->|Validate session| Auth["Identity service"]
+    Auth --> Users[("User database")]
+    GW -->|Commands and history| Core["Recovery service"]
+    Core --> DB[("Cases, receipts, audit and outbox")]
+    DB --> Relay["Outbox relay"]
+    Relay -->|Publish| Bus["Durable message broker"]
+    Bus -->|CaseChanged| Reporting["Reporting service"]
+    GW -->|Regional queries| Reporting
+    Reporting --> View[("Report database")]
+    Reporting -->|Check version| Core
+    Bus -->|Exhausted retries| DLQ["Dead letter queue"]
