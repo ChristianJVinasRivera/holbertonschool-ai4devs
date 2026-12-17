@@ -8,7 +8,13 @@ Can a case have a zero balance and still be open? That question became the most 
 
 AI was particularly helpful at organizing work by role. The initial idea included intake, evidence review, follow-up, receipts and reporting. Writing separate stories for a clerk, analyst, finance officer and supervisor exposed the handoffs between them. A clerk can collect evidence, for example, while a supervisor decides whether the amount is ready for outreach. That distinction gave the technical specification a concrete reason to check permissions on each operation.
 
-Another strength was the ability to carry a small example through several documents. In case R-104, an approved amount of $1,200 and a first payment of $450 leave $750 outstanding. The same example appears in the request draft, the receipt workflow and the closure checks. Expressing the amounts in cents for the API made it possible to compare the numbers across documents without ambiguity.
+## Easier vs Harder Prompt Types
+
+User story prompts were easiest to generalize because the same role, goal and benefit fields worked for every employee. Prompts for concurrent payments were harder. Their answers depended on the order of events, the starting balance and whether the second request was a retry. Without those details, several incompatible answers sounded plausible.
+
+## How Prompt Structure Affected AI Output
+
+The role set the perspective, a direct tone encouraged concise criteria and placeholders such as [amount] and [expected balance] made the example reusable. Ordering the prompt as initial state, action and expected result turned a broad request to track payments into a test. For R-104, a $450 payment against $1,200 must leave $750. Adding a separate failure section made the response specify that a duplicate leaves the same $750 intact.
 
 ## AI Weaknesses
 
