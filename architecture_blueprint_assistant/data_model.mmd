@@ -1,0 +1,57 @@
+erDiagram
+  STAFF ||--o{ RECOVERY_CASE : registers
+  STAFF o|--o{ RECOVERY_CASE : owns
+  RECOVERY_CASE ||--o{ EVIDENCE : contains
+  RECOVERY_CASE ||--o{ RECEIPT : receives
+  STAFF ||--o{ RECEIPT : posts
+  RECOVERY_CASE ||--o{ FOLLOW_UP : schedules
+  STAFF ||--o{ FOLLOW_UP : records
+  RECOVERY_CASE ||--|{ AUDIT_EVENT : generates
+  STAFF ||--o{ AUDIT_EVENT : performs
+  STAFF {
+    uuid id PK
+    string display_name
+    string role
+    string office_timezone
+    boolean active
+  }
+  RECOVERY_CASE {
+    uuid id PK
+    string insurer_key
+    string claim_key
+    string region
+    string status
+    bigint approved_cents
+    uuid clerk_id FK
+    uuid owner_id FK
+  }
+  EVIDENCE {
+    uuid id PK
+    uuid case_id FK
+    string kind
+    string simulated_ref
+  }
+  RECEIPT {
+    uuid id PK
+    uuid case_id FK
+    uuid posted_by FK
+    string reference UK
+    bigint amount_cents
+    timestamp posted_at
+  }
+  FOLLOW_UP {
+    uuid id PK
+    uuid case_id FK
+    uuid actor_id FK
+    date due_date
+    string outcome
+    timestamp created_at
+  }
+  AUDIT_EVENT {
+    uuid id PK
+    uuid case_id FK
+    uuid actor_id FK
+    string action
+    timestamp occurred_at
+    string change_summary
+  }
