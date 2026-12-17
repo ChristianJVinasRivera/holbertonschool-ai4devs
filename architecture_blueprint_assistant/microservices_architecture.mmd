@@ -1,0 +1,21 @@
+graph TD
+  UI[Staff web portal] --> GW[API gateway]
+  GW --> A[Identity service]
+  GW --> B[Case service]
+  GW --> C[Evidence service]
+  GW --> D[Follow-up service]
+  GW --> E[Ledger service]
+  GW --> H[Reporting service]
+  B -->|Verify evidence| C
+  B -->|Check settlement| E
+  B -->|Case events| Q[Durable event broker]
+  E -->|Receipt events| Q
+  D -->|Reminder events| Q
+  C -->|Evidence events| Q
+  Q --> B
+  Q --> D
+  Q --> F[Notification service]
+  Q --> G[Audit service]
+  Q --> H
+  E --> L[(Ledger database)]
+  B --> K[(Case database)]
