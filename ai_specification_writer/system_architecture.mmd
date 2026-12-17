@@ -1,0 +1,12 @@
+graph TD
+  A[Staff web app] --> B[API gateway]
+  B --> C[Identity and role checks]
+  C --> D[Case workflow]
+  C --> E[Receipt ledger]
+  C --> F[Regional reporting]
+  D --> G[(PostgreSQL)]
+  E --> G
+  F -->|Read only| G
+  D --> H[Audit writer]
+  E --> H
+  H --> G
