@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AI: Preview review prompt",
+      "type": "process",
+      "command": "python3",
+      "args": ["${workspaceFolder}/review.py", "${file}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "AI: Review active file",
+      "type": "process",
+      "command": "python3",
+      "args": ["${workspaceFolder}/review.py", "--run", "${file}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ]
+}
